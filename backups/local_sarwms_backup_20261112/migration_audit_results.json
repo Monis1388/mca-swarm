@@ -1,0 +1,212 @@
+[
+  {
+    "collection": "academiccalendarevents",
+    "localDocs": 16,
+    "atlasDocs": 16,
+    "countMatch": true,
+    "localIndexes": 9,
+    "atlasIndexes": 9,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "activityproposals",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 4,
+    "atlasIndexes": 4,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "assignments",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 2,
+    "atlasIndexes": 2,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "attendances",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 8,
+    "atlasIndexes": 8,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "classsections",
+    "localDocs": 3,
+    "atlasDocs": 3,
+    "countMatch": true,
+    "localIndexes": 2,
+    "atlasIndexes": 2,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "crbroadcasts",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 3,
+    "atlasIndexes": 3,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "crescalations",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 4,
+    "atlasIndexes": 4,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "departments",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 3,
+    "atlasIndexes": 3,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "marks",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 2,
+    "atlasIndexes": 2,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "onlinetests",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 2,
+    "atlasIndexes": 2,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "performanceappraisals",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 8,
+    "atlasIndexes": 8,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "studentroleassignments",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 11,
+    "atlasIndexes": 11,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "studygroups",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 4,
+    "atlasIndexes": 4,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "subjects",
+    "localDocs": 7,
+    "atlasDocs": 7,
+    "countMatch": true,
+    "localIndexes": 2,
+    "atlasIndexes": 2,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "syllabuses",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 2,
+    "atlasIndexes": 2,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "teacherassignments",
+    "localDocs": 6,
+    "atlasDocs": 6,
+    "countMatch": true,
+    "localIndexes": 2,
+    "atlasIndexes": 2,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "teacherroleassignments",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 11,
+    "atlasIndexes": 11,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "teachingplans",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 3,
+    "atlasIndexes": 3,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "testattempts",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 2,
+    "atlasIndexes": 2,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "timetables",
+    "localDocs": 0,
+    "atlasDocs": 0,
+    "countMatch": true,
+    "localIndexes": 2,
+    "atlasIndexes": 2,
+    "indexMatch": true,
+    "status": "PASSED"
+  },
+  {
+    "collection": "users",
+    "localDocs": 9,
+    "atlasDocs": 9,
+    "countMatch": true,
+    "localIndexes": 4,
+    "atlasIndexes": 4,
+    "indexMatch": true,
+    "status": "PASSED"
+  }
+]

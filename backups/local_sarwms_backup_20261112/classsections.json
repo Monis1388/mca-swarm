@@ -1,0 +1,99 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b6797"
+    },
+    "id": "cls_bca_4a",
+    "programId": "prg_bca",
+    "programName": "BCA",
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "semesterNumber": {
+      "$numberInt": "4"
+    },
+    "section": "A",
+    "className": "BCA Sem 4 Sec A",
+    "classTeacherId": "usr_class_tch_1",
+    "classTeacherName": "Prof. Grace Hopper",
+    "studentCount": {
+      "$numberInt": "45"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792657409625"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792657409625"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b6798"
+    },
+    "id": "cls_bca_4b",
+    "programId": "prg_bca",
+    "programName": "BCA",
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "semesterNumber": {
+      "$numberInt": "4"
+    },
+    "section": "B",
+    "className": "BCA Sem 4 Sec B",
+    "classTeacherId": "usr_tch_dbms",
+    "classTeacherName": "Prof. Ada Lovelace",
+    "studentCount": {
+      "$numberInt": "42"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792657409828"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792657409828"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b6799"
+    },
+    "id": "cls_mech_6a",
+    "programId": "prg_btech_mech",
+    "programName": "B.Tech Mechanical",
+    "departmentId": "dept_mech",
+    "departmentName": "Mechanical Engineering",
+    "semesterNumber": {
+      "$numberInt": "6"
+    },
+    "section": "A",
+    "className": "B.Tech Mech Sem 6 Sec A",
+    "studentCount": {
+      "$numberInt": "38"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1792657409976"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1792657409976"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]

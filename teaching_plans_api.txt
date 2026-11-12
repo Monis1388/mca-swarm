@@ -1,0 +1,98 @@
+  // ==========================================
+  // TEACHING PLAN APIs
+  // ==========================================
+
+  app.get('/api/teaching-plans', authMiddleware, async (req: AuthenticatedRequest, res) => {
+    try {
+      const { subjectId, classSectionId, teacherId } = req.query;
+      const user = req.user!;
+      
+      const query: any = {};
+      
+      if (subjectId) query.subjectId = subjectId;
+      if (classSectionId) query.classSectionId = classSectionId;
+      
+      if (user.role === 'TEACHER') {
+        query.teacherId = user.id; // Teachers can only view their own plans
+      } else if (teacherId) {
+        query.teacherId = teacherId; // HOD/Admins can filter by teacher
+      }
+
+      const plans = await TeachingPlanModel.find(query).sort({ date: 1 }).lean();
+      return res.json({ success: true, plans });
+    } catch (err: any) {
+      console.error('Error fetching teaching plans:', err);
+      return res.status(500).json({ success: false, message: 'Failed to fetch teaching plans' });
+    }
+  });
+
+  app.post('/api/teaching-plans', authMiddleware, requireRole('TEACHER'), async (req: AuthenticatedRequest, res) => {
+    try {
+      const { id, subjectId, subjectName, classSectionId, className, date, topic, activity, status, executionDate, remarks } = req.body;
+      const user = req.user!;
+
+      // Verify the teacher is assigned to this class/subject
+      const assignment = await TeacherAssignmentModel.findOne({ teacherId: user.id, subjectId, classSectionId });
+      if (!assignment) {
+        return res.status(403).json({ success: false, message: 'You are not assigned to this subject/class section' });
+      }
+
+      if (id) {
+        // Update existing plan
+        const plan = await TeachingPlanModel.findOneAndUpdate(
+          { _id: id, teacherId: user.id }, 
+          { date, topic, activity, status, executionDate, remarks }, 
+          { new: true }
+        );
+        if (!plan) return res.status(404).json({ success: false, message: 'Plan not found or unauthorized' });
+        
+        addAuditLog(user, 'TEACHING_PLAN_UPDATED', 'TEACHING_PLAN', plan._id.toString(), undefined, `Updated teaching plan for ${subjectName} in ${className}`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Browser');
+        return res.json({ success: true, plan });
+      } else {
+        // Create new plan
+        const newPlan = new TeachingPlanModel({
+          teacherId: user.id,
+          subjectId,
+          subjectName,
+          classSectionId,
+          className,
+          date,
+          topic,
+          activity,
+          status: status || 'Pending',
+          executionDate,
+          remarks
+        });
+        const savedPlan = await newPlan.save();
+        
+        addAuditLog(user, 'TEACHING_PLAN_CREATED', 'TEACHING_PLAN', savedPlan._id.toString(), undefined, `Created teaching plan for ${subjectName} in ${className}`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Browser');
+        return res.json({ success: true, plan: savedPlan });
+      }
+    } catch (err: any) {
+      console.error('Error saving teaching plan:', err);
+      return res.status(500).json({ success: false, message: 'Failed to save teaching plan' });
+    }
+  });
+
+  app.delete('/api/teaching-plans/:id', authMiddleware, requireRole('TEACHER', 'ADMIN'), async (req: AuthenticatedRequest, res) => {
+    try {
+      const planId = req.params.id;
+      const user = req.user!;
+      
+      const query: any = { _id: planId };
+      if (user.role === 'TEACHER') {
+        query.teacherId = user.id;
+      }
+      
+      const deletedPlan = await TeachingPlanModel.findOneAndDelete(query);
+      if (!deletedPlan) {
+        return res.status(404).json({ success: false, message: 'Plan not found or unauthorized' });
+      }
+      
+      addAuditLog(user, 'TEACHING_PLAN_DELETED', 'TEACHING_PLAN', planId, undefined, `Deleted teaching plan`, req.ip || '127.0.0.1', req.headers['user-agent'] || 'Browser');
+      return res.json({ success: true, message: 'Teaching plan deleted' });
+    } catch (err: any) {
+      console.error('Error deleting teaching plan:', err);
+      return res.status(500).json({ success: false, message: 'Failed to delete teaching plan' });
+    }
+  });

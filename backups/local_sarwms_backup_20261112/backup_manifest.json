@@ -1,0 +1,855 @@
+{
+  "sourceDatabase": "sarwms",
+  "sourceHost": "127.0.0.1:27017",
+  "targetDatabase": "sarwms",
+  "targetHost": "mongodb+srv://***:***@cluster0.cbiflwc.mongodb.net/sarwms?retryWrites=true&w=majority",
+  "timestamp": "2026-11-12T08:19:49.378Z",
+  "totalCollections": 21,
+  "totalDocuments": 41,
+  "collections": [
+    {
+      "name": "academiccalendarevents",
+      "documentCount": 16,
+      "indexCount": 9,
+      "fileSize": 14006,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "academicYear": 1
+          },
+          "name": "academicYear_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "eventType": 1
+          },
+          "name": "eventType_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "startDate": 1
+          },
+          "name": "startDate_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "departmentId": 1
+          },
+          "name": "departmentId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "status": 1
+          },
+          "name": "status_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "academicYear": 1,
+            "startDate": 1
+          },
+          "name": "academicYear_1_startDate_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "departmentId": 1,
+            "academicYear": 1
+          },
+          "name": "departmentId_1_academicYear_1"
+        }
+      ]
+    },
+    {
+      "name": "activityproposals",
+      "documentCount": 0,
+      "indexCount": 4,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "studentId": 1
+          },
+          "name": "studentId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "departmentId": 1
+          },
+          "name": "departmentId_1"
+        }
+      ]
+    },
+    {
+      "name": "assignments",
+      "documentCount": 0,
+      "indexCount": 2,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "attendances",
+      "documentCount": 0,
+      "indexCount": 8,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "subjectId": 1,
+            "classSectionId": 1,
+            "lectureDate": 1,
+            "studentId": 1
+          },
+          "name": "subjectId_1_classSectionId_1_lectureDate_1_studentId_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "classSectionId": 1,
+            "lectureDate": 1
+          },
+          "name": "classSectionId_1_lectureDate_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "subjectId": 1,
+            "classSectionId": 1
+          },
+          "name": "subjectId_1_classSectionId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "studentId": 1
+          },
+          "name": "studentId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "teacherId": 1
+          },
+          "name": "teacherId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "lectureDate": 1
+          },
+          "name": "lectureDate_1"
+        }
+      ]
+    },
+    {
+      "name": "classsections",
+      "documentCount": 3,
+      "indexCount": 2,
+      "fileSize": 2048,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "crbroadcasts",
+      "documentCount": 0,
+      "indexCount": 3,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "classSectionId": 1
+          },
+          "name": "classSectionId_1"
+        }
+      ]
+    },
+    {
+      "name": "crescalations",
+      "documentCount": 0,
+      "indexCount": 4,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "classSectionId": 1
+          },
+          "name": "classSectionId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "status": 1
+          },
+          "name": "status_1"
+        }
+      ]
+    },
+    {
+      "name": "departments",
+      "documentCount": 0,
+      "indexCount": 3,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "code": 1
+          },
+          "name": "code_1",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "marks",
+      "documentCount": 0,
+      "indexCount": 2,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "studentId": 1,
+            "subjectId": 1
+          },
+          "name": "studentId_1_subjectId_1",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "onlinetests",
+      "documentCount": 0,
+      "indexCount": 2,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "performanceappraisals",
+      "documentCount": 0,
+      "indexCount": 8,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "teacherId": 1
+          },
+          "name": "teacherId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "departmentId": 1
+          },
+          "name": "departmentId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "academicYear": 1
+          },
+          "name": "academicYear_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "status": 1
+          },
+          "name": "status_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "teacherId": 1,
+            "academicYear": 1
+          },
+          "name": "teacherId_1_academicYear_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "departmentId": 1,
+            "academicYear": 1
+          },
+          "name": "departmentId_1_academicYear_1"
+        }
+      ]
+    },
+    {
+      "name": "studentroleassignments",
+      "documentCount": 0,
+      "indexCount": 11,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "studentId": 1
+          },
+          "name": "studentId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "departmentId": 1
+          },
+          "name": "departmentId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "classSectionId": 1
+          },
+          "name": "classSectionId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "role": 1
+          },
+          "name": "role_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "academicYear": 1
+          },
+          "name": "academicYear_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "status": 1
+          },
+          "name": "status_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "studentId": 1,
+            "role": 1,
+            "academicYear": 1,
+            "status": 1
+          },
+          "name": "studentId_1_role_1_academicYear_1_status_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "classSectionId": 1,
+            "role": 1
+          },
+          "name": "classSectionId_1_role_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "departmentId": 1,
+            "role": 1
+          },
+          "name": "departmentId_1_role_1"
+        }
+      ]
+    },
+    {
+      "name": "studygroups",
+      "documentCount": 0,
+      "indexCount": 4,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "studentId": 1
+          },
+          "name": "studentId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "departmentId": 1
+          },
+          "name": "departmentId_1"
+        }
+      ]
+    },
+    {
+      "name": "subjects",
+      "documentCount": 7,
+      "indexCount": 2,
+      "fileSize": 5686,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "syllabuses",
+      "documentCount": 0,
+      "indexCount": 2,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "teacherassignments",
+      "documentCount": 6,
+      "indexCount": 2,
+      "fileSize": 3311,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "teacherroleassignments",
+      "documentCount": 0,
+      "indexCount": 11,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "teacherId": 1
+          },
+          "name": "teacherId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "teacherType": 1
+          },
+          "name": "teacherType_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "departmentId": 1
+          },
+          "name": "departmentId_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "roleName": 1
+          },
+          "name": "roleName_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "academicYear": 1
+          },
+          "name": "academicYear_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "status": 1
+          },
+          "name": "status_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "isActive": 1
+          },
+          "name": "isActive_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "teacherId": 1,
+            "roleName": 1,
+            "academicYear": 1,
+            "status": 1
+          },
+          "name": "teacherId_1_roleName_1_academicYear_1_status_1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "departmentId": 1,
+            "teacherType": 1
+          },
+          "name": "departmentId_1_teacherType_1"
+        }
+      ]
+    },
+    {
+      "name": "teachingplans",
+      "documentCount": 0,
+      "indexCount": 3,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "teacherId": 1,
+            "date": -1
+          },
+          "name": "teacherId_1_date_-1"
+        },
+        {
+          "v": 2,
+          "key": {
+            "classSectionId": 1,
+            "subjectId": 1
+          },
+          "name": "classSectionId_1_subjectId_1"
+        }
+      ]
+    },
+    {
+      "name": "testattempts",
+      "documentCount": 0,
+      "indexCount": 2,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "timetables",
+      "documentCount": 0,
+      "indexCount": 2,
+      "fileSize": 2,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "documentCount": 9,
+      "indexCount": 4,
+      "fileSize": 9373,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "id": 1
+          },
+          "name": "id_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "username": 1
+          },
+          "name": "username_1",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "email": 1
+          },
+          "name": "email_1",
+          "unique": true
+        }
+      ]
+    }
+  ]
+}

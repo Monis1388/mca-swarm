@@ -1,0 +1,6 @@
+{
+  "name": "SARWMS",
+  "description": "Smart Academic Role Workflow Management System with secure role-based access control, departmental workflows, timetable management, attendance, assignments, appraisals, and audit logging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

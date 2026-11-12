@@ -1,0 +1,134 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b67a1"
+    },
+    "id": "alloc_1",
+    "subjectId": "sbj_java",
+    "subjectName": "Advanced Java Programming",
+    "subjectCode": "CS-401",
+    "teacherId": "usr_tch_java",
+    "teacherName": "Prof. Alan Turing",
+    "classSectionId": "cls_bca_4a",
+    "className": "BCA Sem 4 Sec A",
+    "departmentId": "dept_cs",
+    "assignedHours": {
+      "$numberInt": "4"
+    },
+    "academicYear": "2025-2026",
+    "assignedAt": "2026-01-10T00:00:00.000Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b67a2"
+    },
+    "id": "alloc_1b",
+    "subjectId": "sbj_java",
+    "subjectName": "Advanced Java Programming",
+    "subjectCode": "CS-401",
+    "teacherId": "usr_tch_java",
+    "teacherName": "Prof. Alan Turing",
+    "classSectionId": "cls_bca_4b",
+    "className": "BCA Sem 4 Sec B",
+    "departmentId": "dept_cs",
+    "assignedHours": {
+      "$numberInt": "4"
+    },
+    "academicYear": "2025-2026",
+    "assignedAt": "2026-01-10T00:00:00.000Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b67a3"
+    },
+    "id": "alloc_1c",
+    "subjectId": "sbj_se",
+    "subjectName": "Software Engineering",
+    "subjectCode": "CS-403",
+    "teacherId": "usr_tch_java",
+    "teacherName": "Prof. Alan Turing",
+    "classSectionId": "cls_bca_4a",
+    "className": "BCA Sem 4 Sec A",
+    "departmentId": "dept_cs",
+    "assignedHours": {
+      "$numberInt": "3"
+    },
+    "academicYear": "2025-2026",
+    "assignedAt": "2026-01-10T00:00:00.000Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b67a4"
+    },
+    "id": "alloc_2",
+    "subjectId": "sbj_dbms",
+    "subjectName": "Database Management Systems",
+    "subjectCode": "CS-402",
+    "teacherId": "usr_tch_dbms",
+    "teacherName": "Prof. Ada Lovelace",
+    "classSectionId": "cls_bca_4a",
+    "className": "BCA Sem 4 Sec A",
+    "departmentId": "dept_cs",
+    "assignedHours": {
+      "$numberInt": "4"
+    },
+    "academicYear": "2025-2026",
+    "assignedAt": "2026-01-10T00:00:00.000Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b67a5"
+    },
+    "id": "alloc_2b",
+    "subjectId": "sbj_dbms",
+    "subjectName": "Database Management Systems",
+    "subjectCode": "CS-402",
+    "teacherId": "usr_tch_dbms",
+    "teacherName": "Prof. Ada Lovelace",
+    "classSectionId": "cls_bca_4b",
+    "className": "BCA Sem 4 Sec B",
+    "departmentId": "dept_cs",
+    "assignedHours": {
+      "$numberInt": "4"
+    },
+    "academicYear": "2025-2026",
+    "assignedAt": "2026-01-10T00:00:00.000Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b67a6"
+    },
+    "id": "alloc_2c",
+    "subjectId": "sbj_dbms",
+    "subjectName": "Database Management Systems",
+    "subjectCode": "CS-402",
+    "teacherId": "usr_tch_dbms",
+    "teacherName": "Prof. Ada Lovelace",
+    "classSectionId": "cls_mech_6a",
+    "className": "B.Tech Mech Sem 6 Sec A",
+    "departmentId": "dept_cs",
+    "assignedHours": {
+      "$numberInt": "3"
+    },
+    "academicYear": "2025-2026",
+    "assignedAt": "2026-01-10T00:00:00.000Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]

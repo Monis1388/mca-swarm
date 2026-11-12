@@ -1,0 +1,1 @@
+const mongoose = require('mongoose'); mongoose.connect('mongodb://127.0.0.1:27017/sarwms').then(async () => { const db = mongoose.connection.db; await db.collection('onlinetests').updateMany({ classSectionId: 'cls_1787728050507' }, { $set: { isPublished: true } }); console.log('Updated successfully'); process.exit(0); });

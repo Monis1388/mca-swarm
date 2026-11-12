@@ -1,0 +1,341 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b678e"
+    },
+    "id": "usr_admin",
+    "username": "admin@sarwms.edu",
+    "email": "admin@sarwms.edu",
+    "fullName": "Dr. Arthur Vance",
+    "role": "ADMIN",
+    "permissions": [
+      "user:create",
+      "user:read",
+      "user:update",
+      "user:delete",
+      "user:reset_password",
+      "role:assign",
+      "department:manage",
+      "department:read",
+      "program:manage",
+      "academic_year:manage",
+      "class:manage",
+      "class_teacher:assign",
+      "teacher:manage",
+      "subject:manage",
+      "subject_teacher:assign",
+      "timetable:manage",
+      "timetable:override",
+      "timetable:read",
+      "calendar:manage",
+      "activity:manage",
+      "task:create",
+      "task:review",
+      "attendance:read",
+      "reports:all",
+      "reports:department",
+      "reports:academic",
+      "audit_log:read",
+      "system:settings",
+      "teacher_requirement:manage",
+      "notice:manage",
+      "notice:read",
+      "material:manage",
+      "material:read"
+    ],
+    "studentRoles": [],
+    "employeeId": "EMP-ADM-001",
+    "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "passwordHash": "$2b$10$TtIirQDlaYNxvVps4EMkE.GxnpbWJIo/UQSgjbojJCEeOBdVf34mC",
+    "__v": {
+      "$numberInt": "0"
+    },
+    "lastLogin": "2026-10-22T08:24:45.537Z"
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b678f"
+    },
+    "id": "usr_hod_cs",
+    "username": "hod.cs@sarwms.edu",
+    "email": "hod.cs@sarwms.edu",
+    "fullName": "Dr. Rajesh Sharma",
+    "role": "HOD",
+    "permissions": [
+      "department:read",
+      "class:manage",
+      "teacher:manage",
+      "subject:manage",
+      "subject_teacher:assign",
+      "timetable:read",
+      "activity:manage",
+      "task:create",
+      "task:review",
+      "attendance:read",
+      "reports:department",
+      "teacher_requirement:submit",
+      "notice:manage",
+      "notice:read",
+      "material:manage",
+      "material:read"
+    ],
+    "studentRoles": [],
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "employeeId": "EMP-HOD-101",
+    "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "passwordHash": "$2b$10$be6pZDZ7W2vChOw0Vsuiv.D7EyywJcprw/WbZkqC5QrX0uw4n26lO",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b6790"
+    },
+    "id": "usr_hod_mech",
+    "username": "hod.mech@sarwms.edu",
+    "email": "hod.mech@sarwms.edu",
+    "fullName": "Dr. Vikram Patel",
+    "role": "HOD",
+    "permissions": [
+      "department:read",
+      "class:manage",
+      "teacher:manage",
+      "subject:manage",
+      "subject_teacher:assign",
+      "timetable:read",
+      "activity:manage",
+      "task:create",
+      "task:review",
+      "attendance:read",
+      "reports:department",
+      "teacher_requirement:submit",
+      "notice:manage",
+      "notice:read",
+      "material:manage",
+      "material:read"
+    ],
+    "studentRoles": [],
+    "departmentId": "dept_mech",
+    "departmentName": "Mechanical Engineering",
+    "employeeId": "EMP-HOD-201",
+    "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "passwordHash": "$2b$10$ZTHKrar08Sav13p5UwSsMeVJh7bU92WPLoUptPVqEVaE68kfOfCUG",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b6791"
+    },
+    "id": "usr_academic",
+    "username": "academic.incharge@sarwms.edu",
+    "email": "academic.incharge@sarwms.edu",
+    "fullName": "Prof. Eleanor Vance",
+    "role": "ACADEMIC_INCHARGE",
+    "permissions": [
+      "department:read",
+      "timetable:manage",
+      "timetable:override",
+      "timetable:read",
+      "calendar:manage",
+      "activity:manage",
+      "task:create",
+      "task:review",
+      "attendance:read",
+      "reports:academic",
+      "subject:manage",
+      "subject_teacher:assign",
+      "notice:manage",
+      "notice:read",
+      "material:manage",
+      "material:read"
+    ],
+    "studentRoles": [],
+    "employeeId": "EMP-ACA-001",
+    "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150",
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "passwordHash": "$2b$10$DqIxNQ4VK8MW8RqnFB1F.eUUWclGIiIdnifThbv9VeqRGidk3ujX.",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b6792"
+    },
+    "id": "usr_tch_java",
+    "username": "sub.teacher@sarwms.edu",
+    "email": "sub.teacher@sarwms.edu",
+    "fullName": "Prof. Alan Turing",
+    "role": "TEACHER",
+    "permissions": [
+      "department:read",
+      "timetable:read",
+      "attendance:record",
+      "attendance:read",
+      "assignment:create",
+      "assignment:grade",
+      "class_test:manage",
+      "task:submit",
+      "appraisal:submit",
+      "notice:manage",
+      "notice:read",
+      "material:manage",
+      "material:read"
+    ],
+    "studentRoles": [],
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "employeeId": "EMP-TCH-102",
+    "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150",
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "passwordHash": "$2b$10$fLTst06nwv0krzKltpEVsObRcWHR58xClpogfxzjZqpC53dcWJYCC",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b6793"
+    },
+    "id": "usr_tch_dbms",
+    "username": "teacher.dbms@sarwms.edu",
+    "email": "teacher.dbms@sarwms.edu",
+    "fullName": "Prof. Ada Lovelace",
+    "role": "TEACHER",
+    "permissions": [
+      "department:read",
+      "timetable:read",
+      "attendance:record",
+      "attendance:read",
+      "assignment:create",
+      "assignment:grade",
+      "class_test:manage",
+      "task:submit",
+      "appraisal:submit",
+      "notice:manage",
+      "notice:read",
+      "material:manage",
+      "material:read"
+    ],
+    "studentRoles": [],
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "employeeId": "EMP-TCH-103",
+    "avatarUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "passwordHash": "$2b$10$gePsVNVy1MYy7CjCpKpcO.MU4CT5p2xIMT6XWFs.m6FZE2C9Gmwx6",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b6794"
+    },
+    "id": "usr_std_1",
+    "username": "student.bca1@sarwms.edu",
+    "email": "student.bca1@sarwms.edu",
+    "fullName": "Rahul Kumar",
+    "role": "STUDENT",
+    "permissions": [
+      "timetable:read",
+      "attendance:read",
+      "assignment:submit",
+      "notice:read",
+      "material:read"
+    ],
+    "studentRoles": [],
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "studentRollNo": "CS202401",
+    "classSectionId": "cls_bca_4a",
+    "className": "BCA Sem 4 Sec A",
+    "avatarUrl": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150",
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "passwordHash": "$2b$10$dT85BWo/HKLt7G108lU3buB.oV1Fb/oDvullpCPZckpdhbFuOrA3m",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b6795"
+    },
+    "id": "usr_std_2",
+    "username": "student.bca2@sarwms.edu",
+    "email": "student.bca2@sarwms.edu",
+    "fullName": "Priya Sharma",
+    "role": "STUDENT",
+    "permissions": [
+      "timetable:read",
+      "attendance:read",
+      "assignment:submit",
+      "notice:read",
+      "material:read"
+    ],
+    "studentRoles": [],
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "studentRollNo": "CS202402",
+    "classSectionId": "cls_bca_4a",
+    "className": "BCA Sem 4 Sec A",
+    "avatarUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "passwordHash": "$2b$10$4uTZ/S1s0wjEW4QVajyOAuuKsUTihFtN.VVglom8wJDCN2WSn0KLG",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b6796"
+    },
+    "id": "usr_class_tch_1",
+    "username": "class.teacher@sarwms.edu",
+    "email": "class.teacher@sarwms.edu",
+    "fullName": "Prof. Grace Hopper",
+    "role": "CLASS_TEACHER",
+    "permissions": [
+      "department:read",
+      "timetable:read",
+      "attendance:record",
+      "attendance:read",
+      "assignment:create",
+      "assignment:grade",
+      "class_test:manage",
+      "task:submit",
+      "appraisal:submit",
+      "appraisal:review",
+      "notice:manage",
+      "notice:read",
+      "material:manage",
+      "material:read"
+    ],
+    "studentRoles": [],
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "employeeId": "EMP-TCH-104",
+    "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150",
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "passwordHash": "$2b$10$6sFXWEbYOxrr/mvWkJDc5OBJ0h98sOvtycWGozJeC1MQtIsj8GyVS",
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]

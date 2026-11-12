@@ -1,0 +1,210 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad9c8013a85607f9d5b679a"
+    },
+    "id": "sbj_java",
+    "name": "Advanced Java Programming",
+    "code": "CS-401",
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "classSectionId": "cls_bca_4a",
+    "className": "BCA Sem 4 Sec A",
+    "section": "A",
+    "subjectType": "Theory",
+    "status": "Active",
+    "isActive": true,
+    "credits": {
+      "$numberInt": "4"
+    },
+    "lectureHoursPerWeek": {
+      "$numberInt": "4"
+    },
+    "assignedTeacherId": "usr_tch_java",
+    "assignedTeacherName": "Prof. Alan Turing",
+    "syllabusOverview": "OOP in Java, Multithreading, JDBC, Servlets, Spring Boot Basics.",
+    "createdAt": "2026-10-22T08:23:29.985Z",
+    "updatedAt": "2026-10-22T08:23:29.985Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b679b"
+    },
+    "id": "sbj_java_b",
+    "name": "Advanced Java Programming",
+    "code": "CS-401",
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "classSectionId": "cls_bca_4b",
+    "className": "BCA Sem 4 Sec B",
+    "section": "B",
+    "subjectType": "Theory",
+    "status": "Active",
+    "isActive": true,
+    "credits": {
+      "$numberInt": "4"
+    },
+    "lectureHoursPerWeek": {
+      "$numberInt": "4"
+    },
+    "assignedTeacherId": "usr_tch_java",
+    "assignedTeacherName": "Prof. Alan Turing",
+    "syllabusOverview": "OOP in Java, Multithreading, JDBC, Servlets, Spring Boot Basics.",
+    "createdAt": "2026-10-22T08:23:29.999Z",
+    "updatedAt": "2026-10-22T08:23:30.000Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b679c"
+    },
+    "id": "sbj_dbms",
+    "name": "Database Management Systems",
+    "code": "CS-402",
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "classSectionId": "cls_bca_4a",
+    "className": "BCA Sem 4 Sec A",
+    "section": "A",
+    "subjectType": "Theory",
+    "status": "Active",
+    "isActive": true,
+    "credits": {
+      "$numberInt": "4"
+    },
+    "lectureHoursPerWeek": {
+      "$numberInt": "4"
+    },
+    "assignedTeacherId": "usr_tch_dbms",
+    "assignedTeacherName": "Prof. Ada Lovelace",
+    "syllabusOverview": "Relational Model, SQL, Normalization, ACID Properties, Indexing.",
+    "createdAt": "2026-10-22T08:23:30.054Z",
+    "updatedAt": "2026-10-22T08:23:30.054Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b679d"
+    },
+    "id": "sbj_dbms_b",
+    "name": "Database Management Systems",
+    "code": "CS-402",
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "classSectionId": "cls_bca_4b",
+    "className": "BCA Sem 4 Sec B",
+    "section": "B",
+    "subjectType": "Theory",
+    "status": "Active",
+    "isActive": true,
+    "credits": {
+      "$numberInt": "4"
+    },
+    "lectureHoursPerWeek": {
+      "$numberInt": "4"
+    },
+    "assignedTeacherId": "usr_tch_dbms",
+    "assignedTeacherName": "Prof. Ada Lovelace",
+    "syllabusOverview": "Relational Model, SQL, Normalization, ACID Properties, Indexing.",
+    "createdAt": "2026-10-22T08:23:30.106Z",
+    "updatedAt": "2026-10-22T08:23:30.106Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b679e"
+    },
+    "id": "sbj_se",
+    "name": "Software Engineering",
+    "code": "CS-403",
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "classSectionId": "cls_bca_4a",
+    "className": "BCA Sem 4 Sec A",
+    "section": "A",
+    "subjectType": "Theory",
+    "status": "Active",
+    "isActive": true,
+    "credits": {
+      "$numberInt": "3"
+    },
+    "lectureHoursPerWeek": {
+      "$numberInt": "3"
+    },
+    "assignedTeacherId": "usr_tch_java",
+    "assignedTeacherName": "Prof. Alan Turing",
+    "syllabusOverview": "Agile methodologies, SDLC, UML diagrams, Testing frameworks.",
+    "createdAt": "2026-10-22T08:23:30.114Z",
+    "updatedAt": "2026-10-22T08:23:30.114Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b679f"
+    },
+    "id": "sbj_java_lab",
+    "name": "Java Programming Lab",
+    "code": "CS-404",
+    "departmentId": "dept_cs",
+    "departmentName": "Computer Science & IT",
+    "classSectionId": "cls_bca_4a",
+    "className": "BCA Sem 4 Sec A",
+    "section": "A",
+    "subjectType": "Practical",
+    "status": "Active",
+    "isActive": true,
+    "credits": {
+      "$numberInt": "2"
+    },
+    "lectureHoursPerWeek": {
+      "$numberInt": "3"
+    },
+    "assignedTeacherId": "usr_tch_java",
+    "assignedTeacherName": "Prof. Alan Turing",
+    "syllabusOverview": "Hands-on Java exercises, Socket programming, JDBC connections.",
+    "createdAt": "2026-10-22T08:23:30.122Z",
+    "updatedAt": "2026-10-22T08:23:30.122Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad9c8023a85607f9d5b67a0"
+    },
+    "id": "sbj_thermo",
+    "name": "Thermodynamics & Heat Transfer",
+    "code": "ME-601",
+    "departmentId": "dept_mech",
+    "departmentName": "Mechanical Engineering",
+    "classSectionId": "cls_mech_6a",
+    "className": "B.Tech Mech Sem 6 Sec A",
+    "section": "A",
+    "subjectType": "Theory",
+    "status": "Active",
+    "isActive": true,
+    "credits": {
+      "$numberInt": "4"
+    },
+    "lectureHoursPerWeek": {
+      "$numberInt": "4"
+    },
+    "syllabusOverview": "Laws of thermodynamics, Rankine cycle, Conduction and Convection.",
+    "createdAt": "2026-10-22T08:23:30.125Z",
+    "updatedAt": "2026-10-22T08:23:30.125Z",
+    "__v": {
+      "$numberInt": "0"
+    }
+  }
+]
