@@ -54,7 +54,7 @@ export const SubjectsModule: React.FC = () => {
       if (dRes.ok && dData.success) setDepartments(dData.departments);
       if (cRes.ok && cData.success) setClasses(cData.classSections);
       if (uRes.ok && uData.success) {
-        setTeachers(uData.users.filter((u: User) => (u.role === 'TEACHER' || u.role === 'CLASS_TEACHER') || u.role === 'CLASS_TEACHER' || u.role === 'HOD'));
+        setTeachers(uData.users.filter((u: User) => u.role === 'TEACHER' || u.role === 'CLASS_TEACHER' || u.role === 'HOD'));
       }
     } catch (err) {
       console.error('Subjects fetch error:', err);

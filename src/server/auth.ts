@@ -5,11 +5,26 @@ import { db, addAuditLog } from './db';
 import { AuthSessionUser, PrimaryRole, Permission } from '../types/auth';
 import { UserModel } from './models/User';
 
-const JWT_SECRET = process.env.JWT_SECRET || (
-  process.env.NODE_ENV === 'production'
-    ? (() => { throw new Error('FATAL: JWT_SECRET environment variable is missing in production environment.'); })()
-    : 'sarwms_dev_secret_key_2026_do_not_use_in_prod'
-);
+const DEV_FALLBACK_JWT_SECRET = 'sarwms_dev_secret_key_2026_do_not_use_in_prod';
+
+export class MissingJwtSecretError extends Error {
+  constructor() {
+    super('FATAL: JWT_SECRET environment variable is missing in production environment.');
+    this.name = 'MissingJwtSecretError';
+  }
+}
+
+export function getJwtSecret(): string {
+  const configuredSecret = process.env.JWT_SECRET?.trim();
+  if (configuredSecret) {
+    return configuredSecret;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new MissingJwtSecretError();
+  }
+  return DEV_FALLBACK_JWT_SECRET;
+}
+
 const TOKEN_EXPIRY = '12h';
 
 export interface AuthenticatedRequest extends Request {
@@ -36,14 +51,28 @@ export function generateToken(user: AuthSessionUser): string {
       isImpersonating: user.isImpersonating,
       originalAdminId: user.originalAdminId
     },
-    JWT_SECRET,
+    getJwtSecret(),
     { expiresIn: TOKEN_EXPIRY }
   );
 }
 
-export function verifyToken(token: string): AuthSessionUser | null {
+export function tryGenerateToken(user: AuthSessionUser, res: Response): string | null {
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as AuthSessionUser;
+    return generateToken(user);
+  } catch (err) {
+    if (err instanceof MissingJwtSecretError) {
+      console.error(err.message);
+      res.status(500).json({ success: false, message: 'Server authentication configuration error.' });
+      return null;
+    }
+    throw err;
+  }
+}
+
+export function verifyToken(token: string): AuthSessionUser | null {
+  const secret = getJwtSecret();
+  try {
+    const decoded = jwt.verify(token, secret) as AuthSessionUser;
     return decoded;
   } catch (err) {
     return null;
@@ -65,7 +94,17 @@ export async function authMiddleware(req: AuthenticatedRequest, res: Response, n
     return res.status(401).json({ success: false, message: 'Authentication required. Please sign in.' });
   }
 
-  const user = verifyToken(token);
+  let user: AuthSessionUser | null = null;
+  try {
+    user = verifyToken(token);
+  } catch (err) {
+    if (err instanceof MissingJwtSecretError) {
+      console.error(err.message);
+      return res.status(500).json({ success: false, message: 'Server authentication configuration error.' });
+    }
+    throw err;
+  }
+
   if (!user) {
     return res.status(401).json({ success: false, message: 'Your session has expired. Please sign in again.' });
   }

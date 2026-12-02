@@ -44,6 +44,28 @@ export interface IAcademicCalendarEvent extends Document {
   updatedAt: string;
 }
 
+export type AcademicCalendarEventInput = Pick<
+  IAcademicCalendarEvent,
+  | 'id'
+  | 'academicYear'
+  | 'title'
+  | 'eventType'
+  | 'startDate'
+  | 'endDate'
+  | 'description'
+  | 'programId'
+  | 'programName'
+  | 'semester'
+  | 'departmentId'
+  | 'departmentName'
+  | 'classSectionId'
+  | 'className'
+  | 'status'
+  | 'createdBy'
+  | 'createdById'
+  | 'createdByRole'
+>;
+
 const AcademicCalendarEventSchema: Schema = new Schema(
   {
     id: { type: String, required: true, unique: true, index: true },

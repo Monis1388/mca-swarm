@@ -52,4 +52,6 @@ AttendanceSchema.index({ studentId: 1 });
 AttendanceSchema.index({ teacherId: 1 });
 AttendanceSchema.index({ lectureDate: 1 });
 
-export const AttendanceModel = mongoose.models.Attendance || mongoose.model<IAttendanceRecord>('Attendance', AttendanceSchema);
+export const AttendanceModel =
+  (mongoose.models.Attendance as mongoose.Model<IAttendanceRecord>) ||
+  mongoose.model<IAttendanceRecord>('Attendance', AttendanceSchema);
