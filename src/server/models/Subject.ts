@@ -47,4 +47,6 @@ const SubjectSchema: Schema = new Schema({
   updatedAt: { type: String, required: true }
 });
 
-export const SubjectModel = mongoose.model<ISubject>('Subject', SubjectSchema);
+export const SubjectModel =
+  (mongoose.models.Subject as mongoose.Model<ISubject>) ||
+  mongoose.model<ISubject>('Subject', SubjectSchema);

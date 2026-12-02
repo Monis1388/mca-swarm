@@ -22,4 +22,6 @@ const DepartmentSchema: Schema = new Schema({
   isActive: { type: Boolean, default: true }
 });
 
-export const DepartmentModel = mongoose.model<IDepartment>('Department', DepartmentSchema);
+export const DepartmentModel =
+  (mongoose.models.Department as mongoose.Model<IDepartment>) ||
+  mongoose.model<IDepartment>('Department', DepartmentSchema);

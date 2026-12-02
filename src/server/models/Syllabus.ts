@@ -34,4 +34,6 @@ const SyllabusSchema: Schema = new Schema({
   updatedAt: { type: String, required: true }
 });
 
-export const SyllabusModel = mongoose.model<ISyllabus>('Syllabus', SyllabusSchema);
+export const SyllabusModel =
+  (mongoose.models.Syllabus as mongoose.Model<ISyllabus>) ||
+  mongoose.model<ISyllabus>('Syllabus', SyllabusSchema);

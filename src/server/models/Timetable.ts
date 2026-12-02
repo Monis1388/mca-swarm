@@ -56,4 +56,6 @@ const TimetableSchema: Schema = new Schema({
   updatedAt: { type: String, required: true }
 });
 
-export const TimetableModel = mongoose.model<ITimetable>('Timetable', TimetableSchema);
+export const TimetableModel =
+  (mongoose.models.Timetable as mongoose.Model<ITimetable>) ||
+  mongoose.model<ITimetable>('Timetable', TimetableSchema);

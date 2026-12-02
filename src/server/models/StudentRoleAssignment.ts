@@ -60,10 +60,12 @@ StudentRoleAssignmentSchema.index({ studentId: 1, role: 1, academicYear: 1, stat
 StudentRoleAssignmentSchema.index({ classSectionId: 1, role: 1 });
 StudentRoleAssignmentSchema.index({ departmentId: 1, role: 1 });
 
-export const StudentRoleAssignmentModel = mongoose.model<IStudentRoleAssignment>(
-  'StudentRoleAssignment',
-  StudentRoleAssignmentSchema
-);
+export const StudentRoleAssignmentModel =
+  (mongoose.models.StudentRoleAssignment as mongoose.Model<IStudentRoleAssignment>) ||
+  mongoose.model<IStudentRoleAssignment>(
+    'StudentRoleAssignment',
+    StudentRoleAssignmentSchema
+  );
 
 // -------------------------------------------------------------
 // CR Class Broadcasts Model
@@ -102,7 +104,9 @@ const CRBroadcastSchema: Schema = new Schema(
   { timestamps: true }
 );
 
-export const CRBroadcastModel = mongoose.model<ICRBroadcast>('CRBroadcast', CRBroadcastSchema);
+export const CRBroadcastModel =
+  (mongoose.models.CRBroadcast as mongoose.Model<ICRBroadcast>) ||
+  mongoose.model<ICRBroadcast>('CRBroadcast', CRBroadcastSchema);
 
 // -------------------------------------------------------------
 // CR Escalations / Issue Reports to Class Teacher Model
@@ -145,7 +149,9 @@ const CREscalationSchema: Schema = new Schema(
   { timestamps: true }
 );
 
-export const CREscalationModel = mongoose.model<ICREscalation>('CREscalation', CREscalationSchema);
+export const CREscalationModel =
+  (mongoose.models.CREscalation as mongoose.Model<ICREscalation>) ||
+  mongoose.model<ICREscalation>('CREscalation', CREscalationSchema);
 
 // -------------------------------------------------------------
 // Activity Incharge Event Proposals Model
@@ -202,7 +208,9 @@ const ActivityProposalSchema: Schema = new Schema(
   { timestamps: true }
 );
 
-export const ActivityProposalModel = mongoose.model<IActivityProposal>('ActivityProposal', ActivityProposalSchema);
+export const ActivityProposalModel =
+  (mongoose.models.ActivityProposal as mongoose.Model<IActivityProposal>) ||
+  mongoose.model<IActivityProposal>('ActivityProposal', ActivityProposalSchema);
 
 // -------------------------------------------------------------
 // Program Coordinator Initiatives & Study Groups Model
@@ -247,4 +255,6 @@ const StudyGroupSchema: Schema = new Schema(
   { timestamps: true }
 );
 
-export const StudyGroupModel = mongoose.model<IStudyGroup>('StudyGroup', StudyGroupSchema);
+export const StudyGroupModel =
+  (mongoose.models.StudyGroup as mongoose.Model<IStudyGroup>) ||
+  mongoose.model<IStudyGroup>('StudyGroup', StudyGroupSchema);

@@ -1,0 +1,17 @@
+# Environment & secrets
+.env*
+!.env.example
+
+# Local backups, uploads & build artifacts
+backups/
+uploads/
+dist/
+node_modules/
+.git/
+*.log
+
+# Local documentation & reports not needed for deployment
+MONGODB_MIGRATION_REPORT.md
+MONGODB_MIGRATION_FINAL_REPORT.md
+SWARM_Project_Report.docx
+SWARM_Project_Report.pdf

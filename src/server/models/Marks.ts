@@ -53,4 +53,6 @@ const MarksSchema: Schema = new Schema({
 // Ensure one student only has one marks record per subject
 MarksSchema.index({ studentId: 1, subjectId: 1 }, { unique: true });
 
-export const MarksModel = mongoose.model<IMarks>('Marks', MarksSchema);
+export const MarksModel =
+  (mongoose.models.Marks as mongoose.Model<IMarks>) ||
+  mongoose.model<IMarks>('Marks', MarksSchema);

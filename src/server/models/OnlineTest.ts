@@ -58,4 +58,6 @@ const OnlineTestSchema: Schema = new Schema({
   createdAt: { type: String, required: true }
 });
 
-export const OnlineTestModel = mongoose.model<IOnlineTest>('OnlineTest', OnlineTestSchema);
+export const OnlineTestModel =
+  (mongoose.models.OnlineTest as mongoose.Model<IOnlineTest>) ||
+  mongoose.model<IOnlineTest>('OnlineTest', OnlineTestSchema);

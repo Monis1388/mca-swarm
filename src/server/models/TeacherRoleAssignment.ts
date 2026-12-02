@@ -55,7 +55,9 @@ const TeacherRoleAssignmentSchema: Schema = new Schema(
 TeacherRoleAssignmentSchema.index({ teacherId: 1, roleName: 1, academicYear: 1, status: 1 });
 TeacherRoleAssignmentSchema.index({ departmentId: 1, teacherType: 1 });
 
-export const TeacherRoleAssignmentModel = mongoose.model<ITeacherRoleAssignment>(
-  'TeacherRoleAssignment',
-  TeacherRoleAssignmentSchema
-);
+export const TeacherRoleAssignmentModel =
+  (mongoose.models.TeacherRoleAssignment as mongoose.Model<ITeacherRoleAssignment>) ||
+  mongoose.model<ITeacherRoleAssignment>(
+    'TeacherRoleAssignment',
+    TeacherRoleAssignmentSchema
+  );

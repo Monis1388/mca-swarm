@@ -34,4 +34,6 @@ const TeachingPlanSchema: Schema = new Schema({
 TeachingPlanSchema.index({ teacherId: 1, date: -1 });
 TeachingPlanSchema.index({ classSectionId: 1, subjectId: 1 });
 
-export const TeachingPlanModel = mongoose.model<ITeachingPlan>('TeachingPlan', TeachingPlanSchema);
+export const TeachingPlanModel =
+  (mongoose.models.TeachingPlan as mongoose.Model<ITeachingPlan>) ||
+  mongoose.model<ITeachingPlan>('TeachingPlan', TeachingPlanSchema);

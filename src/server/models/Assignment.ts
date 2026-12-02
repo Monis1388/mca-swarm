@@ -44,4 +44,6 @@ const AssignmentSchema: Schema = new Schema({
   createdAt: { type: String, required: true }
 });
 
-export const AssignmentModel = mongoose.model<IAssignment>('Assignment', AssignmentSchema);
+export const AssignmentModel =
+  (mongoose.models.Assignment as mongoose.Model<IAssignment>) ||
+  mongoose.model<IAssignment>('Assignment', AssignmentSchema);

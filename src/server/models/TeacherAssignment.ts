@@ -30,4 +30,6 @@ const TeacherAssignmentSchema: Schema = new Schema({
   assignedAt: { type: String, required: true }
 });
 
-export const TeacherAssignmentModel = mongoose.model<ITeacherAssignment>('TeacherAssignment', TeacherAssignmentSchema);
+export const TeacherAssignmentModel =
+  (mongoose.models.TeacherAssignment as mongoose.Model<ITeacherAssignment>) ||
+  mongoose.model<ITeacherAssignment>('TeacherAssignment', TeacherAssignmentSchema);

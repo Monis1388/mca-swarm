@@ -98,7 +98,9 @@ const AcademicCalendarEventSchema: Schema = new Schema(
 AcademicCalendarEventSchema.index({ academicYear: 1, startDate: 1 });
 AcademicCalendarEventSchema.index({ departmentId: 1, academicYear: 1 });
 
-export const AcademicCalendarEventModel = mongoose.model<IAcademicCalendarEvent>(
-  'AcademicCalendarEvent',
-  AcademicCalendarEventSchema
-);
+export const AcademicCalendarEventModel =
+  (mongoose.models.AcademicCalendarEvent as mongoose.Model<IAcademicCalendarEvent>) ||
+  mongoose.model<IAcademicCalendarEvent>(
+    'AcademicCalendarEvent',
+    AcademicCalendarEventSchema
+  );

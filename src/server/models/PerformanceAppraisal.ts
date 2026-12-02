@@ -276,7 +276,9 @@ const PerformanceAppraisalSchema = new Schema(
 PerformanceAppraisalSchema.index({ teacherId: 1, academicYear: 1 }, { unique: true });
 PerformanceAppraisalSchema.index({ departmentId: 1, academicYear: 1 });
 
-export const PerformanceAppraisalModel = mongoose.model<IPerformanceAppraisal>(
-  'PerformanceAppraisal',
-  PerformanceAppraisalSchema
-);
+export const PerformanceAppraisalModel =
+  (mongoose.models.PerformanceAppraisal as mongoose.Model<IPerformanceAppraisal>) ||
+  mongoose.model<IPerformanceAppraisal>(
+    'PerformanceAppraisal',
+    PerformanceAppraisalSchema
+  );

@@ -44,4 +44,6 @@ const TestAttemptSchema: Schema = new Schema({
   unansweredCount: { type: Number, default: 0 }
 });
 
-export const TestAttemptModel = mongoose.model<ITestAttempt>('TestAttempt', TestAttemptSchema);
+export const TestAttemptModel =
+  (mongoose.models.TestAttempt as mongoose.Model<ITestAttempt>) ||
+  mongoose.model<ITestAttempt>('TestAttempt', TestAttemptSchema);

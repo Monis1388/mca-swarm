@@ -35,4 +35,6 @@ const ClassSectionSchema: Schema = new Schema(
   }
 );
 
-export const ClassSectionModel = mongoose.model<IClassSection>('ClassSection', ClassSectionSchema);
+export const ClassSectionModel =
+  (mongoose.models.ClassSection as mongoose.Model<IClassSection>) ||
+  mongoose.model<IClassSection>('ClassSection', ClassSectionSchema);

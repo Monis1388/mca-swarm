@@ -35,29 +35,74 @@ export function maskMongoUri(uri?: string): string {
   }
 }
 
+const globalForMongoose = globalThis as typeof globalThis & {
+  __sarwmsMongoose?: {
+    conn: typeof mongoose | null;
+    promise: Promise<typeof mongoose> | null;
+    seeded?: boolean;
+  };
+};
+
+const cached = globalForMongoose.__sarwmsMongoose ??= {
+  conn: null,
+  promise: null,
+  seeded: false
+};
+
 export async function connectToDatabase(options?: { seed?: boolean }) {
+  const readyState = mongoose.connection.readyState;
+
+  if (readyState === 1) {
+    cached.conn = cached.conn || mongoose;
+    return cached.conn;
+  }
+
+  // Clear stale cached state if the warm instance dropped or is disconnecting
+  if (readyState === 0 || readyState === 3) {
+    cached.promise = null;
+    cached.conn = null;
+  }
+
   const MONGODB_URI = process.env.MONGODB_URI;
 
   if (!MONGODB_URI) {
-    throw new Error('FATAL: MONGODB_URI environment variable is missing in .env. Atlas connection requires a valid MONGODB_URI.');
+    throw new Error('FATAL: MONGODB_URI environment variable is missing. Atlas connection requires a valid MONGODB_URI.');
   }
 
   try {
-    await mongoose.connect(MONGODB_URI, {
-      dbName: 'sarwms',
-      serverSelectionTimeoutMS: 10000,
-      socketTimeoutMS: 45000,
-      maxPoolSize: 20
-    });
-    console.log(`Successfully connected to MongoDB Atlas database "${mongoose.connection.name}" (${maskMongoUri(MONGODB_URI)})`);
+    if (!cached.promise) {
+      cached.promise = mongoose
+        .connect(MONGODB_URI, {
+          dbName: 'sarwms',
+          serverSelectionTimeoutMS: 10000,
+          socketTimeoutMS: 45000,
+          maxPoolSize: 20
+        })
+        .then((m) => {
+          console.log(`Successfully connected to MongoDB Atlas database "${m.connection.name}" (${maskMongoUri(MONGODB_URI)})`);
+          return m;
+        })
+        .catch((err) => {
+          cached.promise = null;
+          cached.conn = null;
+          throw err;
+        });
+    }
+
+    cached.conn = await cached.promise;
 
     // Only run baseline seeding if explicitly enabled via options or AUTO_SEED='true'
     // Preserves all seeding logic while preventing premature execution
     const shouldSeed = options?.seed ?? (process.env.AUTO_SEED === 'true');
-    if (shouldSeed) {
+    if (shouldSeed && !cached.seeded) {
       await seedBaselineData();
+      cached.seeded = true;
     }
+
+    return cached.conn;
   } catch (error: any) {
+    cached.promise = null;
+    cached.conn = null;
     console.error(`FATAL: Failed to connect to MongoDB Atlas database "sarwms": ${error.message || error}`);
     // Do not silently fall back to local or in-memory store; fail loudly
     throw error;
