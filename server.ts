@@ -30,10 +30,14 @@ async function startServer() {
     });
   }
 
-  await connectToDatabase();
-
   app.listen(Number(PORT), '0.0.0.0', () => {
     console.log(`SARWMS Backend Server running on http://0.0.0.0:${PORT}`);
+  });
+
+  // Warm MongoDB connection without delaying HTTP port binding for Vite dev proxy
+  connectToDatabase().catch((err: unknown) => {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error('Initial MongoDB connection attempt failed:', msg);
   });
 }
 
