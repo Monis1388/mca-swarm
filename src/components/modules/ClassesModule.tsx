@@ -84,7 +84,7 @@ export const ClassesModule: React.FC = () => {
       if (cRes.ok && cRes.data?.success) setClasses(cRes.data.classSections || []);
       if (dRes.ok && dRes.data?.success) setDepartments(dRes.data.departments || []);
       if (uRes.ok && uRes.data?.success) {
-        setTeachers((uRes.data.users || []).filter((u: User) => (u.role === 'TEACHER' || u.role === 'CLASS_TEACHER') || u.role === 'CLASS_TEACHER' || u.role === 'HOD'));
+        setTeachers((uRes.data.users || []).filter((u: User) => u.role === 'TEACHER' || u.role === 'CLASS_TEACHER' || u.role === 'HOD'));
       }
     } catch (err) {
       console.error('Classes fetch error:', err);

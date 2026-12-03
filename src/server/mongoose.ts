@@ -7,7 +7,10 @@ import { UserModel } from './models/User';
 import { SubjectModel } from './models/Subject';
 import { TeacherAssignmentModel } from './models/TeacherAssignment';
 import { ClassSectionModel } from './models/ClassSection';
-import { AcademicCalendarEventModel } from './models/AcademicCalendarEvent';
+import {
+  AcademicCalendarEventModel,
+  AcademicCalendarEventInput
+} from './models/AcademicCalendarEvent';
 import { db, ROLE_PERMISSIONS } from './db';
 
 // Ensure .env is loaded from project root
@@ -69,15 +72,32 @@ export async function connectToDatabase(options?: { seed?: boolean }) {
     throw new Error('FATAL: MONGODB_URI environment variable is missing. Atlas connection requires a valid MONGODB_URI.');
   }
 
+  const connectOptions = {
+    dbName: 'sarwms',
+    serverSelectionTimeoutMS: 10000,
+    socketTimeoutMS: 45000,
+    maxPoolSize: 20
+  };
+
+  const connectWithLocalSrvFallback = async (): Promise<typeof mongoose> => {
+    try {
+      return await mongoose.connect(MONGODB_URI, connectOptions);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      const canFallbackDns = !process.env.VERCEL && msg.includes('querySrv');
+      if (!canFallbackDns) {
+        throw err;
+      }
+      console.warn('Local DNS SRV lookup failed; retrying MongoDB connection with fallback DNS (8.8.8.8, 1.1.1.1)...');
+      dns.setServers(['8.8.8.8', '1.1.1.1']);
+      dns.promises.setServers(['8.8.8.8', '1.1.1.1']);
+      return await mongoose.connect(MONGODB_URI, connectOptions);
+    }
+  };
+
   try {
     if (!cached.promise) {
-      cached.promise = mongoose
-        .connect(MONGODB_URI, {
-          dbName: 'sarwms',
-          serverSelectionTimeoutMS: 10000,
-          socketTimeoutMS: 45000,
-          maxPoolSize: 20
-        })
+      cached.promise = connectWithLocalSrvFallback()
         .then((m) => {
           console.log(`Successfully connected to MongoDB Atlas database "${m.connection.name}" (${maskMongoUri(MONGODB_URI)})`);
           return m;
@@ -215,7 +235,7 @@ export async function seedBaselineData() {
     const calEventCount = await AcademicCalendarEventModel.countDocuments();
     if (calEventCount === 0) {
       console.log('Seeding Academic Calendar 2026-2027 events to MongoDB...');
-      const defaultEvents = [
+      const defaultEvents: AcademicCalendarEventInput[] = [
         {
           id: 'cal_2026_01',
           academicYear: '2026-2027',
