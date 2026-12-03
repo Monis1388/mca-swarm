@@ -69,7 +69,7 @@ export const TimetableModule: React.FC = () => {
       if (sRes.ok && sRes.data?.success) setSubjects(sRes.data.subjects || []);
       if (aRes.ok && aRes.data?.success) setAssignments(aRes.data.allocations || aRes.data.assignments || []);
       if (uRes.ok && uRes.data?.success) {
-        setTeachers((uRes.data.users || []).filter((u: User) => u.role === 'TEACHER' || u.role === 'CLASS_TEACHER' || u.role === 'HOD'));
+        setTeachers((uRes.data.users || []).filter((u: User) => (u.role === 'TEACHER' || u.role === 'CLASS_TEACHER') || u.role === 'CLASS_TEACHER' || u.role === 'HOD'));
       }
     } catch (err) {
       console.error('Timetable fetch error:', err);

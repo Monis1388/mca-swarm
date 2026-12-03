@@ -29,7 +29,7 @@ export const WorkloadModule: React.FC = () => {
 
       if (aRes.ok && aData.success) setAllocations(aData.allocations);
       if (uRes.ok && uData.success) {
-        setTeachers(uData.users.filter((u: User) => u.role === 'TEACHER' || u.role === 'CLASS_TEACHER' || u.role === 'HOD'));
+        setTeachers(uData.users.filter((u: User) => (u.role === 'TEACHER' || u.role === 'CLASS_TEACHER') || u.role === 'CLASS_TEACHER' || u.role === 'HOD'));
       }
     } catch (err) {
       console.error('Workload fetch error:', err);

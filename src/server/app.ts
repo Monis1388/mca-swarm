@@ -21,10 +21,7 @@ import { DepartmentModel } from './models/Department';
 import { MarksModel } from './models/Marks';
 import { TeachingPlanModel } from './models/TeachingPlan';
 import { PerformanceAppraisalModel } from './models/PerformanceAppraisal';
-import {
-  AcademicCalendarEventModel,
-  AcademicCalendarEventInput
-} from './models/AcademicCalendarEvent';
+import { AcademicCalendarEventModel } from './models/AcademicCalendarEvent';
 import {
   StudentRoleAssignmentModel,
   CRBroadcastModel,
@@ -41,10 +38,9 @@ import {
   requireRole,
   requirePermission,
   generateToken,
-  tryGenerateToken,
   AuthenticatedRequest
 } from './auth';
-import { AuthSessionUser, User, PrimaryRole, UserRoleScope, TeacherType } from '../types/auth';
+import { AuthSessionUser, User, PrimaryRole, UserRoleScope } from '../types/auth';
 import {
   Department,
   Program,
@@ -309,8 +305,7 @@ export function createApp() {
       className: dbUser.className
     };
 
-    const token = tryGenerateToken(sessionUser, res);
-    if (!token) return;
+    const token = generateToken(sessionUser);
 
     // Set cookie
     res.cookie('sarwms_token', token, {
@@ -589,8 +584,7 @@ export function createApp() {
       originalAdminId: adminUser.id
     };
 
-    const token = tryGenerateToken(impersonatedSession, res);
-    if (!token) return;
+    const token = generateToken(impersonatedSession);
 
     addAuditLog(
       adminUser,
@@ -632,8 +626,7 @@ export function createApp() {
       employeeId: adminUser.employeeId
     };
 
-    const token = tryGenerateToken(adminSession, res);
-    if (!token) return;
+    const token = generateToken(adminSession);
 
     addAuditLog(
       adminSession,
@@ -3795,7 +3788,7 @@ export function createApp() {
       // Clear existing 2026-2027 events
       await AcademicCalendarEventModel.deleteMany({ academicYear: '2026-2027' });
 
-      const defaultEvents: AcademicCalendarEventInput[] = [
+      const defaultEvents = [
         {
           id: `cal_2026_01_${Date.now()}`,
           academicYear: '2026-2027',
@@ -7156,8 +7149,7 @@ export function createApp() {
   app.get('/api/teacher/students', authMiddleware, requireRole('TEACHER', 'CLASS_TEACHER', 'ADMIN', 'HOD', 'ACADEMIC_INCHARGE'), async (req: AuthenticatedRequest, res) => {
     try {
       const user = req.user!;
-      const rawClassSectionId = req.query.classSectionId;
-      const classSectionId = typeof rawClassSectionId === 'string' ? rawClassSectionId.trim() : '';
+      const { classSectionId } = req.query;
 
       if (!classSectionId) {
         return res.status(400).json({ success: false, message: 'classSectionId is required.' });
@@ -7165,7 +7157,7 @@ export function createApp() {
 
       // Check teacher allocation
       if (user.role === 'TEACHER' || user.role === 'CLASS_TEACHER') {
-        const authorized = await isTeacherAllocatedToClass(user.id, user.role, classSectionId);
+        const authorized = await isTeacherAllocatedToClass(user.id, user.role, classSectionId as string);
         if (!authorized) {
           return res.status(403).json({
             success: false,
@@ -7301,7 +7293,7 @@ export function createApp() {
           email,
           fullName,
           role: 'STUDENT',
-          permissions: [...ROLE_PERMISSIONS.STUDENT],
+          permissions: ['student:read', 'assignments:submit', 'tests:take'],
           departmentId: deptId,
           departmentName: deptName,
           studentRollNo,
@@ -7314,13 +7306,13 @@ export function createApp() {
 
         await newStudentDoc.save();
 
-        const studentObj: User = {
+        const studentObj = {
           id: studentId,
           username,
           email,
           fullName,
-          role: 'STUDENT',
-          permissions: [...ROLE_PERMISSIONS.STUDENT],
+          role: 'STUDENT' as PrimaryRole,
+          permissions: ['student:read', 'assignments:submit', 'tests:take'],
           departmentId: deptId,
           departmentName: deptName,
           studentRollNo,
@@ -7524,8 +7516,7 @@ export function createApp() {
 
   app.get('/api/marks/students', authMiddleware, requireRole('TEACHER', 'ADMIN', 'HOD', 'ACADEMIC_INCHARGE', 'CLASS_TEACHER'), async (req: AuthenticatedRequest, res) => {
     try {
-      const rawClassSectionId = req.query.classSectionId;
-      const classSectionId = typeof rawClassSectionId === 'string' ? rawClassSectionId.trim() : '';
+      const { classSectionId } = req.query;
       if (!classSectionId) return res.status(400).json({ success: false, message: 'classSectionId is required' });
 
       let students = await UserModel.find({
@@ -7598,7 +7589,7 @@ export function createApp() {
             || db.subjectAllocations.some(a => a.teacherId === user.id && a.subjectId === subjectId)
             || (targetClassSectionId && db.classSections.some(c => c.id === targetClassSectionId && c.classTeacherId === user.id));
 
-          if (!isAllocated) {
+          if (!isAllocated && user.role !== 'ADMIN' && user.role !== 'HOD') {
             return res.status(403).json({ success: false, message: `You are not assigned to subject ${subjectId}` });
           }
         }

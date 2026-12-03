@@ -2,7 +2,6 @@ import { PrimaryRole } from './auth';
 
 export interface Department {
   id: string;
-  _id?: string | { toString(): string };
   code: string;
   name: string;
   hodId?: string;
@@ -41,7 +40,6 @@ export interface Semester {
 
 export interface ClassSection {
   id: string;
-  _id?: string | { toString(): string };
   programId: string;
   programName: string;
   departmentId: string;

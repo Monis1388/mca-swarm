@@ -36,7 +36,7 @@ export const DepartmentsModule: React.FC = () => {
       if (canManageUsers) {
         const uRes = await safeFetchJson('/api/users', { headers });
         if (uRes.ok && uRes.data?.success) {
-          setTeachers((uRes.data.users || []).filter((u: User) => u.role === 'HOD' || u.role === 'TEACHER' || u.role === 'CLASS_TEACHER'));
+          setTeachers((uRes.data.users || []).filter((u: User) => u.role === 'HOD' || (u.role === 'TEACHER' || u.role === 'CLASS_TEACHER') || u.role === 'CLASS_TEACHER'));
         }
       }
     } catch (err) {

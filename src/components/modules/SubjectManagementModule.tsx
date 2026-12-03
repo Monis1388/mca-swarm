@@ -112,7 +112,7 @@ export const SubjectManagementModule: React.FC = () => {
       if (dRes.ok && dRes.data?.success) setDepartments(dRes.data.departments || []);
       if (cRes.ok && cRes.data?.success) setClasses(cRes.data.classSections || []);
       if (uRes.ok && uRes.data?.success) {
-        setTeachers((uRes.data.users || []).filter((u: User) => u.role === 'TEACHER' || u.role === 'CLASS_TEACHER' || u.role === 'HOD'));
+        setTeachers((uRes.data.users || []).filter((u: User) => (u.role === 'TEACHER' || u.role === 'CLASS_TEACHER') || u.role === 'CLASS_TEACHER' || u.role === 'HOD'));
       }
       if (aRes.ok && aRes.data?.success) {
         setAllocations(aRes.data.allocations || aRes.data.assignments || []);
